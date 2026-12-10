@@ -1,3 +1,6 @@
+from lcs import build_table, find_lcs
+
+
 def display_wheel(title, chords):
     print(f"\n{title}")
     print("-" * len(title))
@@ -31,6 +34,12 @@ def main():
 
     display_wheel("Original Wheel", before)
     display_wheel("Modified Wheel", after)
+
+    dp = build_table(before, after)
+    result = find_lcs(before, after, dp)
+
+    print("\nLCS Result:", result)
+    print("LCS Length:", dp[len(before)][len(after)])
 
 
 if __name__ == "__main__":
