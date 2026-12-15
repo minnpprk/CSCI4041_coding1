@@ -1,7 +1,13 @@
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from lcs import build_table, find_lcs
 
 app = Flask(__name__)
+CORS(app, resources={
+    r"/compare": {
+        "origins": ["http://127.0.0.1:5173", "http://localhost:5173"]
+    }
+})
 
 
 @app.route("/compare", methods=["POST"])
